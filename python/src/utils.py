@@ -8,10 +8,10 @@ from delta.imgops import read_reshape
 DIR_DEFAULT = "~/Desktop/MM-Images"
 
 
-def are_imgs_present(path_folder, img_names):
+def are_imgs_present(dir_parent, img_names):
     imgs = []
     for img_name in img_names:
-        full_path = os.path.join(path_folder, img_name)
+        full_path = os.path.join(dir_parent, img_name)
         if os.path.isfile(full_path):
             img = read_reshape(
                 full_path, target_size=(512, 512), order=1, method="resize"
@@ -22,8 +22,8 @@ def are_imgs_present(path_folder, img_names):
     return True, imgs
 
 
-def is_image_present(path_folder, img_name):
-    full_path = os.path.join(path_folder, img_name)
+def is_image_present(dir_parent, img_name):
+    full_path = os.path.join(dir_parent, img_name)
     if os.path.isfile(full_path):
         return True, full_path
     return False, None
@@ -43,3 +43,17 @@ def get_latest_log_file(parent_dir=DIR_DEFAULT, date=None):
     logs = [f for f in files if f.startswith(date) and f.endswith(".csv")]
     logs.sort(reverse=True)  # latest log first
     return os.path.join(parent_dir, logs[0]) if logs else None
+
+
+def get_next_log_filename(
+    base_path="/mnt/c/Users/saram/OneDrive/Desktop/MM-imgs",
+):
+    """Generate log filename in format `YYYY-MM-DD-logXX.csv`"""
+    date_str = datetime.now().strftime("%Y-%m-%d")
+    for i in range(1, 100):  # Up to log99
+        filename = f"{date_str}-log{i}.csv"
+        full_path = os.path.join(base_path, filename)
+        # CHECK EXISTING LOG FILES
+        if not os.path.exists(full_path):
+            return full_path
+    raise Exception("Too many logs today!")
