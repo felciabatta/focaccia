@@ -3,23 +3,7 @@
 import os
 from datetime import datetime
 
-from delta.imgops import read_reshape
-
 DIR_DEFAULT = "~/Desktop/MM-Images"
-
-
-def are_imgs_present(dir_parent, img_names):
-    imgs = []
-    for img_name in img_names:
-        full_path = os.path.join(dir_parent, img_name)
-        if os.path.isfile(full_path):
-            img = read_reshape(
-                full_path, target_size=(512, 512), order=1, method="resize"
-            )
-            imgs.append(img)
-        else:
-            return False, None
-    return True, imgs
 
 
 def is_image_present(dir_parent, img_name):
