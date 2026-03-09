@@ -215,6 +215,10 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Julia Stuff
+/Manifest*.toml
+
+
 # macOS Stuff
 .DS_Store
 
