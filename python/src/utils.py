@@ -2,6 +2,9 @@
 
 import os
 from datetime import datetime
+from pathlib import Path
+import xmltodict
+import yaml
 
 DIR_DEFAULT = "~/Desktop/MM-Images"
 
@@ -41,3 +44,15 @@ def get_next_log_filename(
         if not os.path.exists(full_path):
             return full_path
     raise Exception("Too many logs today!")
+
+
+def parse_metadata(path, save_yaml=False):
+    """Parse Leica LAS X .xlif (.xml) metadata files"""
+    path = Path(path)
+    data = xmltodict.parse(path.read_text())
+    data = data["LMSDataContainerHeader"]["Element"]
+    path_out = path.with_suffix(".yaml")
+    yaml_str = yaml.dump(data, sort_keys=False)
+    if save_yaml:
+        path_out.write_text(yaml_str)
+    return yaml_str
