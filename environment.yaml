@@ -1,0 +1,22 @@
+name: cbc
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - matplotlib
+  - scipy
+  - pip
+  - numpy
+  - ipython
+  - jupyter
+  - python
+  - ipykernel
+  - pyserial
+  - xmltodict
+  - liffile
+  - pip:
+    - torch
+    - torchvision
+    - keras
+    - delta-microscopy[torch-gpu]
+# prefix: ~/miniconda3/envs/cbc
