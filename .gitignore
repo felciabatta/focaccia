@@ -218,7 +218,6 @@ __marimo__/
 # Julia Stuff
 /Manifest*.toml
 
-
 # macOS Stuff
 .DS_Store
 
@@ -234,3 +233,9 @@ renv
 # Project Stuff
 data/*
 figures/*
+
+# deprecated
+src/arduino/brancato_pwm_four_pins
+
+# misc lab docs
+docs/private/*
