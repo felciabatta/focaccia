@@ -233,6 +233,7 @@ renv
 # Project Stuff
 data/*
 figures/*
+output*/*
 
 # deprecated
 src/arduino/brancato_pwm_four_pins
