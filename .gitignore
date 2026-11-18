@@ -231,12 +231,12 @@ __marimo__/
 renv
 
 # Project Stuff
-data/*
-figures/*
-output*/*
+/data
+/figures
+/output
 
 # deprecated
-src/arduino/brancato_pwm_four_pins
+/src/arduino/brancato_pwm_four_pins
 
 # misc lab docs
-docs/private/*
+/docs/private
