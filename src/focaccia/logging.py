@@ -3,7 +3,7 @@
 import csv
 import logging as pylog
 
-from .timer import Timer
+from .timing import Timer
 
 
 class CSVLogger:

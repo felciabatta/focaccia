@@ -2,9 +2,10 @@
 
 from collections.abc import Callable
 from datetime import timedelta
-from time import monotonic
+from time import monotonic, sleep
 
 from numpy import clip, floor
+from rich.progress import Progress
 
 from .utils import parse_none
 
@@ -221,3 +222,27 @@ class PulseWidthModulationTimer(Timer):
     @property
     def pulse(self) -> bool:
         return TZERO <= self.period_elapsed < self.pulse_duration
+
+
+def progress_timer(
+    duration: int | float,
+    step_seconds=1.0,
+    description="Processing...",
+    interrupt_message="process cancelled by user",
+):
+    duration = (
+        round(duration / step_seconds)
+        if isinstance(duration, float)
+        else duration
+    )
+    try:
+        with Progress() as p:
+            n = int(duration)
+            task = p.add_task(description, total=n)
+            while not p.finished:
+                p.update(task, advance=1, refresh=True)
+                sleep(step_seconds)
+    except KeyboardInterrupt:
+        print(f"\nKeyboardInterrupt: {interrupt_message}\n")
+        return False
+    return True
