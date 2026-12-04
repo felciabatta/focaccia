@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "focaccia"
+version = "0.1.0b1"
+authors = [
+    {name = "Foenix Dubicki-Piper", email = "felciabatta@gmail.com"},
+]
+description = "Small utility package for @felciabatta projects."
+readme = "README.md"
+requires-python = ">= 3.13"
+dependencies = [
+    "numpy",
+    "pyserial",
+    "rich",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["utility", "utils"]
+classifiers = [
+    "Private :: Do Not Upload",
+
+    "Development Status :: 4 - Beta",
+    "Natural Language :: English",
+
+    "Intended Audience :: Developers",
+
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: User Interfaces",
+    "Topic :: System :: Hardware :: Universal Serial Bus (USB)",
+
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.optional-dependencies]
+dev = ["black", "isort", "flake8", "ipykernel", "ipython"]
