@@ -1,4 +1,4 @@
-"""Simple Timer"""
+"""Simple Timing Module"""
 
 from collections.abc import Callable
 from datetime import timedelta
